@@ -230,9 +230,7 @@ def export_residue_contributions(trained_model_param, output_dir, ESM_size=ESM_S
             batch_pdbs = [test_data["pdbs"][i] for i in batch_indices]
 
             for i, (name, seq, pdb_path) in enumerate(zip(batch["names"], batch["seqs"], batch_pdbs)):
-                residue_amino_acid_wise_dG_mat = np.square(
-                    out["residue_amino_acid_wise_dG_mat"][i].detach().cpu().numpy()
-                )
+                residue_amino_acid_wise_dG_mat = out["residue_amino_acid_wise_dG_mat"][i].detach().cpu().numpy()
                 valid_len = len(seq)
 
                 residue_infos_raw = extract_residue_info_and_rsa(pdb_path)
